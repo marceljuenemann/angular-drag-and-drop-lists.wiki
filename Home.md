@@ -4,3 +4,4 @@
 
 ### Implementation Details
 * [Data Transfer Design Document](https://github.com/marceljuenemann/angular-drag-and-drop-lists/wiki/Data-Transfer-Design)
+* [Drop Effects Design Document](https://github.com/marceljuenemann/angular-drag-and-drop-lists/wiki/Drop-Effects-Design)
