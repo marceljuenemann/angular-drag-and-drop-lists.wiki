@@ -17,6 +17,7 @@ First of all, we need to find out how the browsers that we want to support actua
 * **Standard:** In dropzone events (e.g. dragover, drop) most browsers set dataTransfer.effectAllowed to the same value that we set in the dragstart event.
 * **Safari on Mac:** Safari on Mac always passes effectAllowed as `all`. However, it does limit the effectAllowed if the user presses modifier keys, i.e. when pressing Alt the effectAllowed becomes `copy` and when pressing Ctrl it becomes `link`. If the user presses both Ctrl and Alt then the effectAllowed is `copyLink`.
 * **Chrome on Mac:** Chrome on Mac sends the same effectAllowed that we set in dragstart, but it also limits it if the user presses modifier keys, in the same way Safari does. This is actually the nicest behavior out there, if all browsers followed this then we wouldn’t need to implement anything to reach our above goals.
+* **IE:** Internet Explorer throws an exception if the drop is coming from a different document and you are trying to access effectAllowed on the dataTransfer object.
 
 ### dropEffect in dropzone events
 * **Standard:** Most browsers always pass dataTransfer.dropEffect as `none` in dropzone events.
@@ -46,7 +47,7 @@ Although the browser implementations are vastly differing, there is a way to rea
 * Determine dropEffect
   * Start with [move, copy, link]
   * Remove effects not in dataTransfer.effectAllowed
-    * Don’t do this if we are in IE and the drop comes from the same document. This is because for IE dataTransfer.effectAllowed is not accurate, and we can get the accurate information from dndState.
+    * Don’t do this if we are in IE, as we set an inaccurate dataTransfer.effectAllowed in dragstart
   * Remove effects not in dndState.effectAllowed (not for external sources)
   * If dnd-effect-allowed is set, remove effects further
   * If ctrlKey and copy is allowed, use copy (Mac is already filtered to link in this case)
